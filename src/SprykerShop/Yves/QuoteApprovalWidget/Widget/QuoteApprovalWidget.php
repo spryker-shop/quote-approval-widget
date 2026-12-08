@@ -63,6 +63,14 @@ class QuoteApprovalWidget extends AbstractWidget
             return null;
         }
 
+        $currentCustomerTransfer = $this->getFactory()
+            ->getCustomerClient()
+            ->getCustomer();
+
+        if ($currentCustomerTransfer && $currentCustomerTransfer->getCustomerReference() === $quoteTransfer->getCustomerReference()) {
+            return $currentCustomerTransfer;
+        }
+
         $customerTransfer = (new CustomerTransfer())
             ->setCustomerReference($quoteTransfer->getCustomerReference());
 
